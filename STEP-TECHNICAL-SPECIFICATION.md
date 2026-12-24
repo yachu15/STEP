@@ -1,11 +1,15 @@
 # STEP 技术规格文档 v1.0
 
+> **历史提案 · Historical proposal**  
+> 以下内容记录早期设想，未逐项实现或验证。当前可运行的内容和安装方法请见[项目首页](README.md)。  
+> This document records early ideas. See the [README](README.md) for the current implementation and setup.
+
 > **S**treet **T**rader **E**cosystem **P**latform  
 > 去中心化位置信息平台 - 让没有"官方资质"的人也能发出声音
 
 **文档版本**: 1.0  
 **最后更新**: 2024年12月  
-**状态**: 可执行
+**状态**: 已归档
 
 ---
 
