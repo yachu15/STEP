@@ -1,0 +1,5 @@
+.dart_tool/
+*.pmtiles
+*.pmtiles.tmp
+/step-pmtiles
+/step-pmtiles.exe

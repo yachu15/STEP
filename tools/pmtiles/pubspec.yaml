@@ -1,0 +1,7 @@
+name: step_pmtiles
+description: Read and check PMTiles v3 header layouts offline in Dart.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/yachu15/STEP/tree/main/tools/pmtiles
+environment:
+  sdk: ^3.10.0

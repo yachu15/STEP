@@ -1,0 +1,37 @@
+name: PMTiles
+
+on:
+  pull_request:
+    paths:
+      - 'tools/pmtiles/**'
+      - '.github/workflows/pmtiles.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/pmtiles/**'
+      - '.github/workflows/pmtiles.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/pmtiles
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
+        with:
+          sdk: '3.10.7'
+      - run: dart pub get --offline
+      - run: dart format --output=none --set-exit-if-changed bin lib example test
+      - run: dart analyze --fatal-infos
+      - run: dart run test/check.dart
